@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Legal Empire — BSLM Tycoon</title>
+<style>
+:root{--bg:#f4f6f9;--card:#fff;--navy:#12263f;--blue:#246bce;--gold:#d7a62a;--green:#198754;--red:#dc3545;--text:#182433;--muted:#68778a;--line:#e3e8ee}
+*{box-sizing:border-box}body{margin:0;font-family:Inter,Segoe UI,Arial,sans-serif;background:var(--bg);color:var(--text)}
+button{font:inherit;cursor:pointer}.top{background:var(--navy);color:#fff;padding:15px 22px;position:sticky;top:0;z-index:20;box-shadow:0 2px 12px #0002}.nav{max-width:1180px;margin:auto;display:flex;justify-content:space-between;align-items:center}.brand{font-weight:900;letter-spacing:.4px}.brand span{color:#f1c75b}.wallet{background:#193955;padding:9px 14px;border-radius:9px;font-weight:800;color:#79e2a1}
+main{max-width:1180px;margin:auto;padding:26px 18px 60px}.hero{display:flex;justify-content:space-between;gap:30px;align-items:end;padding:20px 0 30px}.hero h1{font-size:clamp(2.1rem,5vw,3.8rem);line-height:1.02;margin:8px 0}.hero p{color:var(--muted);max-width:700px}.guide{background:#fff9e7;border:1px solid #ead69b;border-radius:14px;padding:17px;max-width:360px}.guide b{color:#8a6713}.stats{display:grid;grid-template-columns:repeat(5,1fr);gap:12px}.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px;box-shadow:0 4px 16px #17324d08}.stat small{color:var(--muted)}.stat strong{display:block;font-size:1.35rem;margin-top:5px}.positive{color:var(--green)}.negative{color:var(--red)}.bar{height:7px;background:#e8edf2;border-radius:20px;overflow:hidden;margin-top:8px}.bar i{display:block;height:100%;background:var(--blue);width:0}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin:24px 0}.tab{border:1px solid var(--line);background:#fff;color:var(--muted);padding:10px 15px;border-radius:9px;font-weight:700}.tab.active{background:var(--navy);color:#fff;border-color:var(--navy)}
+.section{display:none}.section.active{display:block}.section-title{margin-bottom:15px}.section-title h2{margin:0 0 5px}.muted{color:var(--muted)}.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}.item h3{margin:8px 0}.item p{color:var(--muted);min-height:44px}.badge{display:inline-block;background:#eef4fb;color:#38699c;padding:4px 8px;border-radius:20px;font-size:.75rem;font-weight:800}.btn{width:100%;padding:11px 14px;border:0;border-radius:9px;background:var(--blue);color:#fff;font-weight:800}.btn:hover{filter:brightness(.94)}.btn:disabled{opacity:.45;cursor:not-allowed}.green{background:var(--green)}.gold{background:var(--gold);color:#241b05}.danger{background:var(--red)}
+.row{display:flex;justify-content:space-between;align-items:center;gap:15px}.notice{padding:14px;background:#eef6ff;border-left:4px solid var(--blue);border-radius:8px;margin:15px 0}.contract{border-left:4px solid var(--gold)}.log{max-height:330px;overflow:auto}.log p{margin:0;padding:10px 0;border-bottom:1px solid var(--line);font-size:.92rem}.empty{color:var(--muted);padding:25px;text-align:center}
+footer{text-align:center;color:var(--muted);padding:25px}
+.toast{position:fixed;right:18px;bottom:18px;background:var(--navy);color:#fff;padding:13px 17px;border-radius:10px;display:none;z-index:30}
+@media(max-width:900px){.stats{grid-template-columns:repeat(3,1fr)}.cards{grid-template-columns:1fr 1fr}.hero{flex-direction:column;align-items:stretch}}
+@media(max-width:600px){.stats,.cards{grid-template-columns:1fr}.nav{gap:10px;align-items:flex-start;flex-direction:column}}
+</style>
+</head>
+<body>
+<header class="top"><div class="nav"><div class="brand">⚖ LEGAL <span>EMPIRE</span> TYCOON</div><div class="wallet">Cash: ₱<span id="cash">100000</span></div></div></header>
+
+<main>
+<section class="hero">
+<div>
+<span class="badge">BS BUSINESS LEGAL MANAGEMENT GAME</span>
+<h1>Build. Manage. Earn. Expand.</h1>
+<p>You are the founder of a new business-legal management firm. Your goal is simple: <b>make money, grow your company, gain reputation, and build a valuable professional empire.</b></p>
+</div>
+<div class="guide">
+<b>🎮 How to Play</b>
+<p class="muted" style="margin-bottom:0">
+1. Start with ₱100,000.<br>
+2. Buy a profitable business division.<br>
+3. Hire staff to increase daily income.<br>
+4. Complete client contracts for quick cash.<br>
+5. Advance the day to collect your business profit.<br>
+6. Reinvest your money into better divisions and research.<br>
+7. Reach ₱1,000,000 company value and become an Industry Leader.
+</p>
+</div>
+</section>
+
+<section class="stats">
+<div class="card stat"><small>Cash</small><strong>₱<span id="sCash">0</span></strong></div>
+<div class="card stat"><small>Company Value</small><strong>₱<span id="value">0</span></strong></div>
+<div class="card stat"><small>Daily Profit</small><strong class="positive">₱<span id="profit">0</span></strong></div>
+<div class="card stat"><small>Reputation</small><strong><span id="rep">0</span>/100</strong><div class="bar"><i id="repBar"></i></div></div>
+<div class="card stat"><small>Level</small><strong>Lv. <span id="level">1</span></strong><div class="bar"><i id="xpBar"></i></div></div><div class="card stat"><small>Investigations</small><strong class="negative"><span id="investigations">0</span></strong></div>
+</section>
+
+<div class="tabs">
+<button class="tab active" data-tab="dashboard">Dashboard</button>
+<button class="tab" data-tab="business">Business</button>
+<button class="tab" data-tab="staff">Staff</button>
+<button class="tab" data-tab="contracts">Contracts</button><button class="tab" data-tab="risk">Risk</button>
+<button class="tab" data-tab="research">Research</button>
+<button class="tab" data-tab="activity">Activity</button>
+</div>
+
+<section id="dashboard" class="section active">
+<div class="card">
+<div class="row"><div><h2>Company Dashboard</h2><p class="muted">Day <span id="day">1</span> • <span id="rank">Startup Firm</span></p></div><span class="badge"><span id="clients">2</span> clients</span></div>
+<div class="notice"><b>💰 Money-making loop:</b> Buy businesses → hire staff → complete contracts → advance the day → collect profit → reinvest. Your daily profit grows as your empire grows.</div>
+<div class="stats">
+<div class="card stat"><small>Daily Revenue</small><strong>₱<span id="revenue">0</span></strong></div>
+<div class="card stat"><small>Daily Expenses</small><strong>₱<span id="expenses">0</span></strong></div>
+<div class="card stat"><small>XP</small><strong><span id="xp">0</span>/<span id="nextXp">100</span></strong></div>
+</div>
+<br><button class="btn gold" onclick="advanceDay()">⏩ Advance 1 Business Day & Collect Profit</button>
+</div>
+</section>
+
+<section id="business" class="section">
+<div class="section-title"><h2>Business Divisions</h2><p class="muted">Each division creates recurring income every business day.</p></div>
+<div class="cards" id="businessList"></div>
+</section>
+
+<section id="staff" class="section">
+<div class="section-title"><h2>Staff</h2><p class="muted">Employees cost money to hire but increase your recurring income.</p></div>
+<div class="cards" id="staffList"></div>
+</section>
+
+<section id="risk" class="section">
+<div class="section-title"><h2>Risk & Ethics</h2><p class="muted">Some high-risk choices can produce short-term cash, but investigations, audits and reputation damage can end your company.</p></div>
+<div class="card">
+  <div class="notice"><b>⚠ High-risk decision:</b> You can attempt to divert a client's payment into your company. This is an in-game fictional mechanic only. The outcome is determined by hidden compliance checks — there are no real-world instructions for avoiding detection.</div>
+  <div class="row">
+    <div>
+      <h3>Unauthorized Client Funds Transfer</h3>
+      <p class="muted">Potential reward: 1.5× your current daily revenue. Risk: investigation, fines, client loss, and severe reputation damage.</p>
+      <p class="muted">Your compliance controls, reputation, and research affect the probability of success or detection.</p>
+    </div>
+    <button class="btn danger" style="width:auto;min-width:190px" onclick="attemptDiversion()">Attempt Risky Transfer</button>
+  </div>
+</div>
+</section>
+
+<section id="contracts" class="section">
+<div class="section-title"><h2>Client Contracts</h2><p class="muted">Contracts are your fastest way to generate cash and reputation.</p></div>
+<div class="card"><button class="btn green" onclick="refreshContracts()">🔎 Find New Client Opportunities</button></div>
+<br><div class="cards" id="contractList"></div>
+</section>
+
+<section id="research" class="section">
+<div class="section-title"><h2>Research & Upgrades</h2><p class="muted">Invest profits into permanent company bonuses.</p></div>
+<div class="cards" id="researchList"></div>
+</section>
+
+<section id="activity" class="section">
+<div class="card"><h2>Activity Log</h2><div class="log" id="log"></div><br><button class="btn danger" onclick="resetGame()">Reset Company</button></div>
+</section>
+</main>
+<footer>Legal Empire Tycoon • Educational BSLM Business Simulation</footer>
+<div class="toast" id="toast"></div>
+
+<script>
+const businesses=[
+{id:"consulting",name:"Business Legal Consulting",cost:30000,income:5000,rep:3,desc:"Small consulting division. Reliable starting income."},
+{id:"contracts",name:"Contract Management",cost:80000,income:14000,rep:5,desc:"Manage agreements and corporate documentation."},
+{id:"compliance",name:"Corporate Compliance",cost:180000,income:32000,rep:8,desc:"Serve companies with compliance and risk systems."},
+{id:"advisory",name:"Corporate Advisory",cost:400000,income:75000,rep:12,desc:"Premium strategic business and legal advisory."}
+];
+const staff=[
+{id:"associate",name:"Legal Associate",cost:25000,expense:2500,boost:3500,desc:"Adds capacity for consulting and contract work."},
+{id:"manager",name:"Business Manager",cost:60000,expense:5000,boost:8000,desc:"Improves operations and recurring revenue."},
+{id:"analyst",name:"Compliance Analyst",cost:50000,expense:3500,boost:6000,desc:"Strengthens compliance services."}
+];
+const upgrades=[
+{id:"contracts",name:"Advanced Contract Strategy",cost:100000,desc:"+25% income from Contract Management."},
+{id:"compliance",name:"Compliance Framework",cost:150000,desc:"+25% income from Corporate Compliance."},
+{id:"negotiation",name:"Elite Negotiation",cost:220000,desc:"+15% income from all business divisions."}
+];
+const fresh=()=>({cash:100000,rep:10,clients:2,level:1,xp:0,day:1,biz:{consulting:0,contracts:0,compliance:0,advisory:0},staff:{associate:0,manager:0,analyst:0},upgrades:{contracts:false,compliance:false,negotiation:false},risk:{investigations:0,fines:0},contracts:[],logs:["Day 1 — You founded your BSLM firm with ₱100,000."]});
+let game=JSON.parse(localStorage.getItem("legalEmpireClean"))||fresh();
+if(!game.risk)game.risk={investigations:0,fines:0};
+
+const $=id=>document.getElementById(id), money=n=>Math.floor(n).toLocaleString("en-PH");
+function save(){localStorage.setItem("legalEmpireClean",JSON.stringify(game))}
+function message(t){$("toast").textContent=t;$("toast").style.display="block";setTimeout(()=>$("toast").style.display="none",1900)}
+function addLog(t){game.logs.unshift("Day "+game.day+" — "+t);game.logs=game.logs.slice(0,50)}
+function gainXP(n){game.xp+=n;while(game.xp>=game.level*100){game.xp-=game.level*100;game.level++;game.rep=Math.min(100,game.rep+4);addLog("🎉 Level up! You reached Level "+game.level+".")}}
+function dailyRevenue(){
+ let total=businesses.reduce((sum,b)=>sum+game.biz[b.id]*b.income,0);
+ total+=staff.reduce((sum,s)=>sum+game.staff[s.id]*s.boost,0);
+ if(game.upgrades.contracts)total+=game.biz.contracts*14000*.25;
+ if(game.upgrades.compliance)total+=game.biz.compliance*32000*.25;
+ if(game.upgrades.negotiation)total*=1.15;
+ return Math.floor(total);
+}
+function dailyExpenses(){return 8000+staff.reduce((sum,s)=>sum+game.staff[s.id]*s.expense,0)}
+function dailyProfit(){return dailyRevenue()-dailyExpenses()}
+function companyValue(){return game.cash+dailyRevenue()*6+game.clients*15000+game.rep*3500}
+function rank(){return game.rep>=90?"Industry Leader":companyValue()>=1000000?"Tycoon":game.rep>=60?"Established Firm":game.rep>=30?"Growing Firm":"Startup Firm"}
+
+function buyBusiness(id){
+ const b=businesses.find(x=>x.id===id);
+ if(game.cash<b.cost)return message("You need more cash. Complete contracts or advance profitable days.");
+ game.cash-=b.cost;game.biz[id]++;game.rep=Math.min(100,game.rep+b.rep);gainXP(30);
+ addLog("🏢 Bought "+b.name+" for ₱"+money(b.cost)+".");message("Business purchased!");render()
+}
+function hire(id){
+ const s=staff.find(x=>x.id===id);
+ if(game.cash<s.cost)return message("Not enough cash to hire this employee.");
+ game.cash-=s.cost;game.staff[id]++;gainXP(20);
+ addLog("👔 Hired "+s.name+" for ₱"+money(s.cost)+".");message("Staff hired!");render()
+}
+function research(id){
+ const u=upgrades.find(x=>x.id===id);
+ if(game.upgrades[id])return;
+ if(game.cash<u.cost)return message("Not enough cash for this upgrade.");
+ game.cash-=u.cost;game.upgrades[id]=true;gainXP(50);
+ addLog("🔬 Completed "+u.name+".");message("Permanent upgrade unlocked!");render()
+}
+function refreshContracts(){
+ const names=["Startup Registration","Corporate Policy Review","Supplier Agreement","Employment Contract","Regulatory Review","Business Expansion"];
+ game.contracts=Array.from({length:3},()=>({name:names[Math.floor(Math.random()*names.length)],reward:18000+Math.floor(Math.random()*50000)+game.level*3000,rep:3+Math.floor(Math.random()*7),xp:25+Math.floor(Math.random()*36)}));
+ addLog("📋 New client opportunities generated.");message("New contracts found!");render()
+}
+function completeContract(i){
+ const c=game.contracts[i];if(!c)return;
+ game.cash+=c.reward;game.clients++;game.rep=Math.min(100,game.rep+c.rep);gainXP(c.xp);game.contracts.splice(i,1);
+ addLog("💼 Completed "+c.name+" and earned ₱"+money(c.reward)+".");message("Contract paid! Cash increased.");render()
+}
+function advanceDay(){
+ const profit=dailyProfit();game.cash+=profit;game.day++;
+ if(profit>0){game.rep=Math.min(100,game.rep+1);gainXP(Math.max(10,Math.floor(profit/2500)))}
+ else game.rep=Math.max(0,game.rep-1);
+ addLog((profit>=0?"💰 Collected daily profit of ₱":"⚠ Daily loss of ₱")+money(Math.abs(profit))+".");
+ message((profit>=0?"+₱":"-₱")+money(Math.abs(profit))+" added to cash.");render()
+}
+
+function attemptDiversion(){
+  const base=Math.max(10000,Math.floor(dailyRevenue()*1.5));
+  const complianceLevel=game.upgrades.compliance?0.12:0;
+  const reputationProtection=game.rep>=70?0.08:0;
+  const investigationChance=Math.max(0.22,0.48-complianceLevel-reputationProtection);
+  const caught=Math.random()<investigationChance;
+
+  if(caught){
+    const fine=Math.min(Math.floor(game.cash*.35),base+25000);
+    game.cash=Math.max(0,game.cash-fine);
+    game.rep=Math.max(0,game.rep-25);
+    game.clients=Math.max(0,game.clients-2);
+    game.risk.investigations++;
+    game.risk.fines+=fine;
+    addLog("🚨 Investigation opened. The unauthorized transfer was detected. Fine: ₱"+money(fine)+".");
+    message("Caught! Your company was investigated and fined.");
+  }else{
+    game.cash+=base;
+    game.rep=Math.max(0,game.rep-8);
+    game.clients=Math.max(0,game.clients-1);
+    addLog("⚠ Unauthorized transfer succeeded, but a client relationship was damaged. +₱"+money(base)+".");
+    message("Risky transfer succeeded — but reputation and a client were lost.");
+  }
+  render();
+}
+
+function resetGame(){if(confirm("Delete your company and start over?")){game=fresh();save();render();message("New company created.")}}
+
+function render(){
+ const revenue=dailyRevenue(),expense=dailyExpenses(),profit=revenue-expense;
+ $("cash").textContent=money(game.cash);$("sCash").textContent=money(game.cash);$("value").textContent=money(companyValue());$("profit").textContent=money(profit);
+ $("rep").textContent=game.rep;$("investigations").textContent=game.risk.investigations;$("repBar").style.width=game.rep+"%";$("level").textContent=game.level;$("xp").textContent=game.xp;$("nextXp").textContent=game.level*100;$("xpBar").style.width=(game.xp/(game.level*100)*100)+"%";
+ $("day").textContent=game.day;$("rank").textContent=rank();$("clients").textContent=game.clients;$("revenue").textContent=money(revenue);$("expenses").textContent=money(expense);
+ $("businessList").innerHTML=businesses.map(b=>`<div class="card item"><span class="badge">Owned: ${game.biz[b.id]}</span><h3>${b.name}</h3><p>${b.desc}</p><div class="muted">Buy: ₱${money(b.cost)} • Income: +₱${money(b.income)}/day</div><br><button class="btn" onclick="buyBusiness('${b.id}')">Buy Division</button></div>`).join("");
+ $("staffList").innerHTML=staff.map(s=>`<div class="card item"><span class="badge">Hired: ${game.staff[s.id]}</span><h3>${s.name}</h3><p>${s.desc}</p><div class="muted">Hire: ₱${money(s.cost)} • Adds +₱${money(s.boost)}/day • Expense ₱${money(s.expense)}/day</div><br><button class="btn" onclick="hire('${s.id}')">Hire</button></div>`).join("");
+ $("researchList").innerHTML=upgrades.map(u=>`<div class="card item"><span class="badge">${game.upgrades[u.id]?"UNLOCKED":"UPGRADE"}</span><h3>${u.name}</h3><p>${u.desc}</p><div class="muted">Investment: ₱${money(u.cost)}</div><br><button class="btn ${game.upgrades[u.id]?"green":""}" ${game.upgrades[u.id]?"disabled":""} onclick="research('${u.id}')">${game.upgrades[u.id]?"Unlocked":"Invest & Unlock"}</button></div>`).join("");
+ $("contractList").innerHTML=game.contracts.length?game.contracts.map((c,i)=>`<div class="card item contract"><span class="badge">CLIENT</span><h3>${c.name}</h3><p>Complete this professional business-legal service and receive payment after successful delivery.</p><div class="muted">Payment: ₱${money(c.reward)} • Rep +${c.rep} • XP +${c.xp}</div><br><button class="btn green" onclick="completeContract(${i})">Complete Contract & Get Paid</button></div>`).join(""):`<div class="card empty">No active contracts. Click “Find New Client Opportunities”.</div>`;
+ $("log").innerHTML=game.logs.map(x=>"<p>"+x+"</p>").join("");
+ save()
+}
+document.querySelectorAll(".tab").forEach(t=>t.onclick=()=>{document.querySelectorAll(".tab").forEach(x=>x.classList.remove("active"));document.querySelectorAll(".section").forEach(x=>x.classList.remove("active"));t.classList.add("active");$(t.dataset.tab).classList.add("active")});
+refreshContracts();render();
+</script>
+</body>
+</html>
